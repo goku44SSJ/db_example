@@ -1,0 +1,31 @@
+import psycopg2
+
+def getConnection():
+	try:
+		con=psycopg2.connect(
+			host='localhost',
+			port='5432',
+			user='postgres'
+			password='csmpl@123',
+			database='employee_db'
+		)
+		return con
+	except psycopg2.Error as e:
+		print('Database Error: ',e)
+
+def func():
+	try:
+		con=getConnection()
+		cur=con.cursor()
+		cur.execute("""QUERY""",(values))
+		row=cur.fetchone()/fetchall() [:Will Give rows of the selected operation:]
+		return row/row[0] [:For returning one or multiple rows:]
+		con.commit()
+
+	except psycopg2.Error as e:
+		print('Database error: ',e)
+	finally:
+		if cur:
+			cur.close()
+		if con:
+			con.close()
